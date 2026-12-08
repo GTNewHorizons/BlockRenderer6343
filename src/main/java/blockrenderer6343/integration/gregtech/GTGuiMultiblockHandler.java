@@ -35,11 +35,11 @@ import blockrenderer6343.client.utils.EnumColor;
 import blockrenderer6343.integration.nei.GuiMultiblockHandler;
 import blockrenderer6343.integration.nei.StructureHacks;
 import cpw.mods.fml.relauncher.ReflectionHelper;
+import gregtech.GTMod;
 import gregtech.api.interfaces.INEIPreviewModifier;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.interfaces.tileentity.ITurnable;
-import gregtech.api.threads.RunnableMachineUpdate;
 import gregtech.api.util.GTStructureUtility;
 import gregtech.api.util.HatchElementBuilder;
 import gregtech.common.misc.GTStructureChannels;
@@ -152,8 +152,8 @@ public class GTGuiMultiblockHandler extends GuiMultiblockHandler {
         dotForPos.clear();
         hatchGroupPositions.clear();
 
-        if (RunnableMachineUpdate.isCurrentThreadEnabled()) {
-            RunnableMachineUpdate.setCurrentThreadEnabled(false);
+        if (GTMod.proxy.getRunnableUpdateManager().isCurrentThreadEnabled()) {
+            GTMod.proxy.getRunnableUpdateManager().setCurrentThreadEnabled(false);
         }
 
         IConstructable constructable = null;
@@ -204,8 +204,8 @@ public class GTGuiMultiblockHandler extends GuiMultiblockHandler {
 
         ChannelDataAccessor.unsetChannelData(trigger, GTStructureChannels.HATCH.get());
 
-        if (!RunnableMachineUpdate.isCurrentThreadEnabled()) {
-            RunnableMachineUpdate.setCurrentThreadEnabled(true);
+        if (!GTMod.proxy.getRunnableUpdateManager().isCurrentThreadEnabled()) {
+            GTMod.proxy.getRunnableUpdateManager().setCurrentThreadEnabled(true);
         }
     }
 

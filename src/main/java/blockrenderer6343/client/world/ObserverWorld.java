@@ -20,10 +20,10 @@ import com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing;
 
 import blockrenderer6343.BlockRenderer6343;
 import blockrenderer6343.client.utils.BRUtil;
+import gregtech.GTMod;
 import gregtech.api.interfaces.INEIPreviewModifier;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
-import gregtech.api.threads.RunnableMachineUpdate;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -152,8 +152,8 @@ public class ObserverWorld extends DummyWorld {
 
     public int estimateTierFromConstructable(Consumer<ItemStack> result, IConstructable multi) {
         if (!BlockRenderer6343.isGT5uNHLoaded || !(multi instanceof IMetaTileEntity metaTile)) return 0;
-        boolean machineUpdatesEnabled = RunnableMachineUpdate.isCurrentThreadEnabled();
-        if (machineUpdatesEnabled) RunnableMachineUpdate.setCurrentThreadEnabled(false);
+        boolean machineUpdatesEnabled = GTMod.proxy.getRunnableUpdateManager().isCurrentThreadEnabled();
+        if (machineUpdatesEnabled) GTMod.proxy.getRunnableUpdateManager().setCurrentThreadEnabled(false);
         try {
             ItemStack stack = metaTile.getStackForm(1);
             FAKE_PLAYER.setWorld(this);
@@ -163,7 +163,7 @@ public class ObserverWorld extends DummyWorld {
             stackConsumer = result;
             return estimateTier(constructable);
         } finally {
-            if (machineUpdatesEnabled) RunnableMachineUpdate.setCurrentThreadEnabled(true);
+            if (machineUpdatesEnabled) GTMod.proxy.getRunnableUpdateManager().setCurrentThreadEnabled(true);
             reset();
         }
     }

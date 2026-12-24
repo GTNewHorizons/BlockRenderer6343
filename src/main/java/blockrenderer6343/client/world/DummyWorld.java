@@ -6,13 +6,13 @@ import net.minecraft.entity.Entity;
 import net.minecraft.profiler.Profiler;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldProviderSurface;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import blockrenderer6343.api.utils.world.DummyChunkProvider;
 import blockrenderer6343.api.utils.world.DummySaveHandler;
+import blockrenderer6343.api.utils.world.DummyWorldProvider;
 
 public class DummyWorld extends World {
 
@@ -26,7 +26,7 @@ public class DummyWorld extends World {
     public static final DummyWorld INSTANCE = new DummyWorld();
 
     public DummyWorld() {
-        super(new DummySaveHandler(), "DummyServer", DEFAULT_SETTINGS, new WorldProviderSurface(), new Profiler());
+        super(new DummySaveHandler(), "DummyServer", DEFAULT_SETTINGS, new DummyWorldProvider(), new Profiler());
         // Guarantee the dimension ID was not reset by the provider
         this.provider.setDimension(Integer.MAX_VALUE);
         int providerDim = this.provider.dimensionId;

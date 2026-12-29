@@ -11,6 +11,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLiquid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.Tessellator;
@@ -26,6 +27,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.IFluidBlock;
 
 import org.lwjgl.opengl.GL11;
 
@@ -153,7 +155,7 @@ public class BRUtil {
             World world = renderer.world;
 
             Block block = world.getBlock(x, y, z);
-            if (block.equals(Blocks.air)) continue;
+            if (block.equals(Blocks.air) || block instanceof BlockLiquid || block instanceof IFluidBlock) continue;
 
             int meta = world.getBlockMetadata(x, y, z);
 

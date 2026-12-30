@@ -135,16 +135,6 @@ public abstract class GuiMultiblockHandler {
         allButtons.clear();
         buttonsInRow = 0;
         allButtons.add(
-                tierSlider = (GuiSlider) new GuiSlider(
-                        I18n.format("blockrenderer6343.nei.tier"),
-                        0,
-                        UNDER_PREVIEW_Y,
-                        SLIDER_WIDTH,
-                        16,
-                        1,
-                        1,
-                        constructableData.getMaxTotalTier()).setValueListener(this::setTier).setIndex(0));
-        allButtons.add(
                 new GuiSlider(
                         I18n.format("blockrenderer6343.nei.layer"),
                         0,
@@ -156,7 +146,7 @@ public abstract class GuiMultiblockHandler {
                                 value -> value == 0 ? I18n.format("blockrenderer6343.nei.all") : String.valueOf(value))
                                 .setMaxValueSupplier(
                                         () -> (int) (renderer.world.getMaxPos().y - renderer.world.getMinPos().y + 1))
-                                .setValueListener(this::setActiveLayer).setIndex(1));
+                                .setValueListener(this::setActiveLayer).setIndex(0));
         loadChannels();
         addButtonInRow("P").setTooltip(I18n.format("blockrenderer6343.multiblock.project")).setClickAction(
                 () -> BRUtil.projectMultiblock(
@@ -227,7 +217,7 @@ public abstract class GuiMultiblockHandler {
         int tier = constructableData.getCurrentTier();
         Collection<String> channels = constructableData.getCurrentChannels();
 
-        if (channels.isEmpty()) {
+        if (channels.isEmpty() && tierSlider != null) {
             tierSlider.setValue(trigger.stackSize = tier, false);
         } else {
             for (String channel : channels) {
